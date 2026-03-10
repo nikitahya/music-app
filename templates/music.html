@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="row">
+    <input id="q" placeholder="Поиск трека или артиста...">
+    <button id="btn" class="search-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24">
+        <path fill="currentColor"
+          d="M15.5 14h-.8l-.3-.3a6.5
+          6.5 0 10-.7.7l.3.3v.8l5
+          5 1.5-1.5-5-5zm-6
+          0A4.5 4.5 0 119.5
+          5a4.5 4.5 0 010 9z"/>
+      </svg>
+</button>
+  </div>
+
+  <div class="muted">Клик по треку — поставит его на воспроизведение.</div>
+  <div id="err" class="err"></div>
+  <div id="searchLoading" class="search-loading hidden">
+    <div class="search-spinner"></div>
+    <div class="search-loading-text">Ищу треки...</div>
+  </div>
+  <div id="list" class="list"></div>
+
+  <style>
+    .row{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+
+    input{
+      flex:1;
+      font-size:16px;
+      padding:12px;
+      border-radius:12px;
+      border:1px solid rgba(0,0,0,.2);
+      min-width:0;
+    }
+
+    .muted{
+      opacity:.65;
+      font-size:13px;
+      margin-top:8px;
+    }
+
+    .err{
+      color:#c00;
+      margin-top:10px;
+    }
+
+    .list{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      margin-top:12px;
+    }
+
+    .item{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      border:1px solid rgba(0,0,0,.08);
+      border-radius:14px;
+      padding:10px;
+      background:rgba(0,0,0,.02);
+      cursor:pointer;
+    }
+
+    .item:hover{
+      background:rgba(0,0,0,.04);
+    }
+
+    .item.playing{
+      border-color: rgba(0,140,255,0.55);
+      box-shadow: 0 0 0 3px rgba(0,140,255,0.12);
+      background: rgba(0,140,255,0.06);
+    }
+
+    .item-cover{
+      width:52px;
+      height:52px;
+      border-radius:10px;
+      object-fit:cover;
+      background:#ddd;
+      flex:0 0 auto;
+    }
+
+    .meta{
+      min-width:0;
+    }
+
+    .title{
+      font-weight:700;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+
+    .artist{
+      opacity:.7;
+      font-size:13px;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+  </style>
+{% endblock %}
+
+{% block scripts %}
+  
+{% endblock %}

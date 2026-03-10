@@ -1,0 +1,89 @@
+<div class="me-wrap">
+  <div class="me-card">
+  <div class="me-head">
+    <div>
+      <div class="me-title">Личный кабинет</div>
+      <div class="me-sub">Доброе пожаловать, {{ user.username }}</div>
+    </div>
+
+    <a href="/logout" class="logout-btn">Выйти</a>
+  </div>
+</div>
+
+  <div class="me-card">
+    <div class="me-section-title">Избранное</div>
+    <div class="me-muted">Здесь отображаются твои сохранённые треки.</div>
+    <div id="favList" class="list"></div>
+  </div>
+</div>
+
+<style>
+  .me-wrap{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+  }
+
+  .me-card{
+    border:1px solid rgba(0,0,0,.08);
+    border-radius:16px;
+    padding:16px;
+    background:rgba(0,0,0,.02);
+  }
+
+  .me-title{
+    font-size:18px;
+    font-weight:700;
+    line-height:1.2;
+  }
+
+  .me-sub{
+    margin-top:6px;
+    opacity:.72;
+    font-size:14px;
+  }
+
+  .me-section-title{
+    font-size:16px;
+    font-weight:700;
+    line-height:1.2;
+  }
+
+  .me-muted{
+    margin-top:8px;
+    opacity:.65;
+    font-size:13px;
+  }
+
+  .fav-list{
+    margin-top:12px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .me-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+}
+
+  .logout-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:40px;
+    padding:0 14px;
+    border-radius:12px;
+    border:1px solid rgba(0,0,0,.18);
+    background:rgba(0,0,0,.06);
+    color:#111;
+    text-decoration:none;
+    font-size:14px;
+    white-space:nowrap;
+  }
+
+  .logout-btn:hover{
+    background:rgba(0,0,0,.10);
+  }
+</style>
